@@ -1,0 +1,108 @@
+i## title: Archiving my Quake 1 games	/	tilde.club	70
+i## date: "2026-12-13"	/	tilde.club	70
+i	/	tilde.club	70
+i## Introduction	/	tilde.club	70
+i	/	tilde.club	70
+iI often play Quake 1 with many different mods and maps. I	/	tilde.club	70
+iuse the vkQuake engine, but it doesn't provide statistics or	/	tilde.club	70
+ieven logs of the maps and mods I've played.	/	tilde.club	70
+hvkQuake engine	URL:https://github.com/Novum/vkQuake	github.com	443
+i	/	tilde.club	70
+iAt first, I considered solutions that might be independent	/	tilde.club	70
+iof vkQuake, such as analyzing demo files, but they didn't	/	tilde.club	70
+icontain all the information I was looking for, and they	/	tilde.club	70
+iweren't precise enough. So I figured it might be worth	/	tilde.club	70
+imodifying vkQuake directly.	/	tilde.club	70
+i	/	tilde.club	70
+i## My objectives	/	tilde.club	70
+i	/	tilde.club	70
+iThe idea is to keep a record of my games, including data	/	tilde.club	70
+isuch as the difficulty level, the number of monsters killed,	/	tilde.club	70
+iwhether the map was completed, etc., along with an	/	tilde.club	70
+iassociated demo.	/	tilde.club	70
+i	/	tilde.club	70
+iI want to be able to start a singleplayer game and have the	/	tilde.club	70
+idemo recording begin automatically when I spawn. And I want	/	tilde.club	70
+ithe demo to stop automatically at the end, with the	/	tilde.club	70
+istatistics exported outside the vkQuake environment, ideally	/	tilde.club	70
+ias JSON files, so they can be easily used by other	/	tilde.club	70
+iapplications.	/	tilde.club	70
+i	/	tilde.club	70
+iFinally, I want to view these statistics in a simple and	/	tilde.club	70
+iintuitive way, but also be able to publish them publicly if	/	tilde.club	70
+iI feel like it. A static website seems like the ideal	/	tilde.club	70
+isolution to me.	/	tilde.club	70
+i	/	tilde.club	70
+i## Statistics	/	tilde.club	70
+i	/	tilde.club	70
+iData will be produced by my fork of vkQuake and consumed by	/	tilde.club	70
+ianother application.	/	tilde.club	70
+i	/	tilde.club	70
+i### Production	/	tilde.club	70
+i	/	tilde.club	70
+iUltimately, the best solution was to modify the vkQuake	/	tilde.club	70
+isource code to implement these features. If you'd like more	/	tilde.club	70
+itechnical details, I recommend reading the changes and/or	/	tilde.club	70
+ithe documentation directly on my GitHub repository.	/	tilde.club	70
+hGitHub repository	URL:https://github.com/theobori/my-vkQuake	github.com	443
+i	/	tilde.club	70
+iBelow is an example of the statistics generated for a game.	/	tilde.club	70
+i	/	tilde.club	70
+i{	/	tilde.club	70
+i  "killed_monsters": 6,	/	tilde.club	70
+i  "total_monsters": 10,	/	tilde.club	70
+i  "found_secrets": 0,	/	tilde.club	70
+i  "total_secrets": 6,	/	tilde.club	70
+i  "mapname": "e1m1",	/	tilde.club	70
+i  "levelname": "the Slipgate Complex",	/	tilde.club	70
+i  "gamename": "id1",	/	tilde.club	70
+i  "map_time": 47.000000,	/	tilde.club	70
+i  "current_skill": 0,	/	tilde.club	70
+i  "demoname": "fdf8b8ff-4532-4352-81b2-594afb3d8395.dem",	/	tilde.club	70
+i  "timestamp": 1795465472,	/	tilde.club	70
+i  "engine_name_and_ver": "vkQuake 1.37.1",	/	tilde.club	70
+i  "statistics_ver": "1.0",	/	tilde.club	70
+i  "is_finished": true,	/	tilde.club	70
+i  "is_automatically_produced": true,	/	tilde.club	70
+i  "deaths": 2,	/	tilde.club	70
+i  "is_shotgun_start": false,	/	tilde.club	70
+i  "inputs_counters": {	/	tilde.club	70
+i    "jump": 74,	/	tilde.club	70
+i    "forward": 60,	/	tilde.club	70
+i    "moveleft": 69,	/	tilde.club	70
+i    "moveright": 72,	/	tilde.club	70
+i    "back": 10,	/	tilde.club	70
+i    "attack": 32	/	tilde.club	70
+i  }	/	tilde.club	70
+i}	/	tilde.club	70
+i	/	tilde.club	70
+iFor each game, there is a list of JSON objects like the one	/	tilde.club	70
+iabove that corresponds to a map. This allows you to see the	/	tilde.club	70
+iprogression, play frequency, and so on. The demoname field	/	tilde.club	70
+icontains the name of the demo file associated with the JSON	/	tilde.club	70
+iobject; all data is consistent with the game's demo.	/	tilde.club	70
+i	/	tilde.club	70
+i### Consumption	/	tilde.club	70
+i	/	tilde.club	70
+iOnce all these statistics were written to my file system, I	/	tilde.club	70
+ihad some fun writing a static website generator named	/	tilde.club	70
+iqhistory, it processes the data produced by vkQuake and	/	tilde.club	70
+igenerates a minimalist website. This website allows me to	/	tilde.club	70
+iview and interact with the statistics. Thanks to it, I can	/	tilde.club	70
+ieasily see which maps I've completed and which ones I	/	tilde.club	70
+ihaven't.	/	tilde.club	70
+hqhistory	URL:https://github.com/theobori/qhistory	github.com	443
+i	/	tilde.club	70
+i### Public display	/	tilde.club	70
+i	/	tilde.club	70
+iI publicly expose my website built with qhistory via	/	tilde.club	70
+ihttps://qhistory.theobori.cafe.	/	tilde.club	70
+hhttps://qhistory.theobori.cafe	URL:https://qhistory.theobori.cafe	qhistory.theobori.cafe	443
+i	/	tilde.club	70
+i## Conclusion	/	tilde.club	70
+i	/	tilde.club	70
+iIt was pretty fun to dig into the vkQuake source code to add	/	tilde.club	70
+imy statistics features and a few other things unrelated to	/	tilde.club	70
+istatistics. I plan to continue maintaining the project and	/	tilde.club	70
+imaybe add new modifications in the future.	/	tilde.club	70
+
